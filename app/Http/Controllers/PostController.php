@@ -34,10 +34,15 @@ class PostController extends Controller
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'main' => 'required',
             'title' => 'required',
-            'content' => 'required'
+            'content' => 'required',
+            'position' => 'nullable|string|max:255',
+            'category' => 'nullable|string|max:255',
+            'video_url' => 'nullable|url',
+            'event_date' => 'nullable|date',
+            'role' => 'nullable|string|max:255'
         ]);
 
-        $data = $request->only(['main', 'title', 'content']);
+        $data = $request->only(['main', 'title', 'content', 'position', 'category', 'video_url', 'event_date', 'role']);
 
         // Handle image upload
         if ($request->hasFile('image')) {
@@ -77,10 +82,15 @@ class PostController extends Controller
             'image' => 'sometimes|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'main' => 'required',
             'title' => 'required',
-            'content' => 'required'
+            'content' => 'required',
+            'position' => 'nullable|string|max:255',
+            'category' => 'nullable|string|max:255',
+            'video_url' => 'nullable|url',
+            'event_date' => 'nullable|date',
+            'role' => 'nullable|string|max:255'
         ]);
 
-        $data = $request->only(['main', 'title', 'content']);
+        $data = $request->only(['main', 'title', 'content', 'position', 'category', 'video_url', 'event_date', 'role']);
 
         // Handle image upload if new image is provided
         if ($request->hasFile('image')) {

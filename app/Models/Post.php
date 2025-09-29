@@ -6,6 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
-    protected $fillable = ['image','main', 'title', 'content'];
+    protected $fillable = ['image', 'main', 'title', 'content', 'position', 'category', 'video_url', 'event_date', 'role'];
 }
-

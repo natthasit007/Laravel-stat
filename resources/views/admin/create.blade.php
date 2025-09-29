@@ -1,45 +1,145 @@
 @extends('layout/layout')
 
 @section('content')
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold text-primary">
+            <i class="fas fa-plus-circle me-2"></i>Create New Post
+        </h1>
+        <a href="{{ route('admin.index') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Posts
+        </a>
+    </div>
 
-@if($errors->any())
-<div class="alert alert-danger">
-    <ul>
-        @foreach($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-    </ul>
+    @if($errors->any())
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i><strong>Whoops!</strong> There were some problems with your input.
+        <ul class="mb-0 mt-2">
+            @foreach($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    @endif
+
+    <div class="card card-custom shadow-sm">
+        <div class="card-header bg-white">
+            <h4 class="mb-0">
+                <i class="fas fa-file-alt me-2"></i>Post Information
+            </h4>
+        </div>
+        <div class="card-body">
+            <form action="{{ route('admin.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label for="title" class="form-label">
+                                <i class="fas fa-heading me-1"></i>Title
+                            </label>
+                            <input type="text" name="title" id="title" class="form-control form-control-lg" value="{{ old('title') }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="content" class="form-label">
+                                <i class="fas fa-align-left me-1"></i>Content
+                            </label>
+                            <textarea name="content" id="content" class="form-control" rows="8" required>{{ old('content') }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label for="image" class="form-label">
+                                <i class="fas fa-image me-1"></i>Upload Image
+                            </label>
+                            <input type="file" name="image" id="image" class="form-control" accept="image/*">
+                            <div class="form-text">Upload an image file (JPG, PNG, GIF, etc.)</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="main" class="form-label">
+                                <i class="fas fa-folder me-1"></i>Category
+                            </label>
+                            <select name="main" id="main" class="form-select form-select-lg" required>
+                                <option value="">Select Category</option>
+                                <option value="1" {{ old('main') == '1' ? 'selected' : '' }}>ภาพรวมหลักสูตร</option>
+                                <option value="2" {{ old('main') == '2' ? 'selected' : '' }}>กิจกรรมล่าสุด</option>
+                                <option value="3" {{ old('main') == '3' ? 'selected' : '' }}>อาจารย์ผู้สอน</option>
+                                <option value="4" {{ old('main') == '4' ? 'selected' : '' }}>ผลงานนักศึกษา</option>
+                                <option value="5" {{ old('main') == '5' ? 'selected' : '' }}>ศิษย์เก่าเด่น</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category" class="form-label">
+                                <i class="fas fa-tags me-1"></i>Specific Category
+                            </label>
+                            <input type="text" name="category" id="category" class="form-control" value="{{ old('category') }}">
+                            <div class="form-text">For instructors: research, publication, etc. For activities: specific type.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="position" class="form-label">
+                                <i class="fas fa-briefcase me-1"></i>Position/Role
+                            </label>
+                            <input type="text" name="position" id="position" class="form-control" value="{{ old('position') }}">
+                            <div class="form-text">For instructors: their position. For alumni: their role.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="role" class="form-label">
+                                <i class="fas fa-user-tag me-1"></i>Role
+                            </label>
+                            <input type="text" name="role" id="role" class="form-control" value="{{ old('role') }}">
+                            <div class="form-text">For alumni: their role in activities.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="event_date" class="form-label">
+                                <i class="far fa-calendar-alt me-1"></i>Event Date
+                            </label>
+                            <input type="date" name="event_date" id="event_date" class="form-control" value="{{ old('event_date') }}">
+                            <div class="form-text">Date of the event or activity.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="video_url" class="form-label">
+                                <i class="fas fa-video me-1"></i>Video URL
+                            </label>
+                            <input type="url" name="video_url" id="video_url" class="form-control" value="{{ old('video_url') }}">
+                            <div class="form-text">Embed YouTube or other video platform URLs.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-save me-2"></i>Create Post
+                    </button>
+                    <a href="{{ route('admin.index') }}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
-@endif
 
-<form action="{{ route('admin.store') }}" method="POST" enctype="multipart/form-data">
-    @csrf
-    <div class="mb-3">
-        <label for="image" class="form-label">Upload Image</label>
-        <input type="file" name="image" id="image" class="form-control" accept="image/*" required>
-        <div class="form-text">Upload an image file (JPG, PNG, GIF, etc.)</div>
-    </div>
-    <div class="mb-3">
-        <label for="main" class="form-label">Category</label>
-        <select name="main" id="main" class="form-select" required>
-            <option value="">Select Category</option>
-            <option value="1">ภาพรวมหลักสูตร</option>
-            <option value="2">กิจกรรมล่าสุด</option>
-            <option value="3">อาจารย์ผู้สอน</option>
-            <option value="4">ผลงานนักศึกษา</option>
-            <option value="5">ศิษย์เก่าเด่น</option>
-        </select>
-        <div class="form-text">Choose which section this post belongs to</div>
-    </div>
-    <div class="mb-3">
-        <label for="title" class="form-label">Title</label>
-        <input type="text" name="title" id="title" class="form-control" required>
-    </div>
-    <div class="mb-3">
-        <label for="content" class="form-label">Content</label>
-        <textarea name="content" id="content" class="form-control" rows="5" required></textarea>
-    </div>
-    <button type="submit" class="btn btn-success">Create</button>
-    <a href="{{ route('admin.index') }}" class="btn btn-secondary">Back</a>
-</form>
+<style>
+    .card-custom {
+        border-radius: 10px;
+        border: none;
+    }
+
+    .form-control-lg {
+        padding: 12px 15px;
+    }
+
+    .form-label {
+        font-weight: 500;
+    }
+</style>
 @endsection
