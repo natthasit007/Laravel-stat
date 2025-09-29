@@ -6,7 +6,7 @@
         <h1 class="fw-bold text-primary">
             <i class="fas fa-plus-circle me-2"></i>Create New Post
         </h1>
-        <a href="{{ route('admin.index') }}" class="btn btn-secondary">
+        <a href="{{ route('admin.posts.index') }}" class="btn btn-secondary">
             <i class="fas fa-arrow-left me-2"></i>Back to Posts
         </a>
     </div>
@@ -30,7 +30,7 @@
             </h4>
         </div>
         <div class="card-body">
-            <form action="{{ route('admin.store') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('admin.posts.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="row">
@@ -119,7 +119,7 @@
                     <button type="submit" class="btn btn-primary btn-lg">
                         <i class="fas fa-save me-2"></i>Create Post
                     </button>
-                    <a href="{{ route('admin.index') }}" class="btn btn-secondary btn-lg">
+                    <a href="{{ route('admin.posts.index') }}" class="btn btn-secondary btn-lg">
                         <i class="fas fa-times me-2"></i>Cancel
                     </a>
                 </div>

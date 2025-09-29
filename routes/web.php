@@ -18,6 +18,26 @@ use App\Http\Controllers\FeaturedVideoController;
 // Public routes
 Route::get('/', [ViewController::class, 'view'])->name('home');
 Route::get('/show/{post}', [ViewController::class, 'show'])->name('public.show');
+Route::get('/info', function () {
+    // This route will show information about the main page content
+    $posts = \App\Models\Post::all();
+
+    return response()->json([
+        'total_posts' => $posts->count(),
+        'posts_by_category' => $posts->groupBy('main')->map(function ($group) {
+            return $group->count();
+        }),
+        'sample_posts' => $posts->take(5)->map(function ($post) {
+            return [
+                'id' => $post->id,
+                'title' => $post->title,
+                'main' => $post->main,
+                'category' => $post->category,
+                'content_preview' => mb_substr($post->content, 0, 100) . '...'
+            ];
+        })
+    ]);
+})->name('info');
 
 // User authentication routes
 Route::get('/login', [UserController::class, 'showLoginForm'])->name('user.login');
@@ -39,6 +59,15 @@ Route::post('/admin/logout', [AdminController::class, 'logout'])->name('admin.lo
 // Admin routes (protected by auth middleware)
 Route::middleware(['auth.admin:admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
+
+    // Post management
+    Route::get('/admin/posts', [PostController::class, 'index'])->name('admin.posts.index');
+    Route::get('/admin/posts/create', [PostController::class, 'create'])->name('admin.posts.create');
+    Route::post('/admin/posts', [PostController::class, 'store'])->name('admin.posts.store');
+    Route::get('/admin/posts/{post}', [PostController::class, 'show'])->name('admin.posts.show');
+    Route::get('/admin/posts/{post}/edit', [PostController::class, 'edit'])->name('admin.posts.edit');
+    Route::put('/admin/posts/{post}', [PostController::class, 'update'])->name('admin.posts.update');
+    Route::delete('/admin/posts/{post}', [PostController::class, 'destroy'])->name('admin.posts.destroy');
 
     // Course management
     Route::get('/admin/courses', [CourseController::class, 'index'])->name('admin.courses.index');
@@ -120,13 +149,4 @@ Route::middleware(['auth.admin:admin'])->group(function () {
     Route::get('/admin/featured-videos/{featured_video}/edit', [FeaturedVideoController::class, 'edit'])->name('admin.featured-videos.edit');
     Route::put('/admin/featured-videos/{featured_video}', [FeaturedVideoController::class, 'update'])->name('admin.featured-videos.update');
     Route::delete('/admin/featured-videos/{featured_video}', [FeaturedVideoController::class, 'destroy'])->name('admin.featured-videos.destroy');
-
-    // Existing post management
-    Route::get('/admin/posts', [PostController::class, 'index'])->name('admin.posts.index');
-    Route::get('/admin/posts/create', [PostController::class, 'create'])->name('admin.posts.create');
-    Route::post('/admin/posts/store', [PostController::class, 'store'])->name('admin.posts.store');
-    Route::get('/admin/posts/show/{post}', [PostController::class, 'show'])->name('admin.posts.show');
-    Route::get('/admin/posts/edit/{post}', [PostController::class, 'edit'])->name('admin.posts.edit');
-    Route::put('/admin/posts/update/{post}', [PostController::class, 'update'])->name('admin.posts.update');
-    Route::delete('/admin/posts/delete/{post}', [PostController::class, 'destroy'])->name('admin.posts.destroy');
 });

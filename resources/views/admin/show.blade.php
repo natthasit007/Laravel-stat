@@ -7,10 +7,10 @@
             <i class="fas fa-file-alt me-2"></i>Post Details
         </h1>
         <div class="d-flex gap-2">
-            <a href="{{ route('admin.edit', $post) }}" class="btn btn-warning">
+            <a href="{{ route('admin.posts.edit', $post) }}" class="btn btn-warning">
                 <i class="fas fa-edit me-2"></i>Edit
             </a>
-            <a href="{{ route('admin.index') }}" class="btn btn-secondary">
+            <a href="{{ route('admin.posts.index') }}" class="btn btn-secondary">
                 <i class="fas fa-arrow-left me-2"></i>Back to Posts
             </a>
         </div>

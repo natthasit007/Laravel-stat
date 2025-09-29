@@ -21,7 +21,7 @@ class RedirectIfAuthenticated
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
                 if ($guard === 'admin') {
-                    return redirect()->route('admin.index');
+                    return redirect()->route('admin.posts.index');
                 }
                 // For regular users, redirect to user dashboard
                 if ($guard === 'web') {

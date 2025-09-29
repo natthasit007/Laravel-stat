@@ -37,7 +37,7 @@ class AdminController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (Auth::guard('admin')->attempt($credentials)) {
-            return redirect()->intended(route('admin.index'));
+            return redirect()->intended(route('admin.posts.index'));
         }
 
         return back()->withErrors([

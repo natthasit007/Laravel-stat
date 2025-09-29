@@ -396,7 +396,7 @@
                         @endauth
                         @auth('admin')
                         <li class="nav-item">
-                            <a href="{{ route('admin.index') }}" class="nav-link">
+                            <a href="{{ route('admin.posts.index') }}" class="nav-link">
                                 <i class="fas fa-cog me-1"></i> ระบบจัดการ
                             </a>
                         </li>

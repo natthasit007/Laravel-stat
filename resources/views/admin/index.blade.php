@@ -6,7 +6,7 @@
         <h1 class="fw-bold text-primary">
             <i class="fas fa-newspaper me-2"></i>All Posts
         </h1>
-        <a href="{{ route('admin.create') }}" class="btn btn-primary btn-lg">
+        <a href="{{ route('admin.posts.create') }}" class="btn btn-primary btn-lg">
             <i class="fas fa-plus-circle me-2"></i>Create New Post
         </a>
     </div>
@@ -27,22 +27,22 @@
         </div>
         <div class="card-body">
             <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('admin.index') }}" class="btn btn-outline-primary {{ !request()->main ? 'active' : '' }}">
+                <a href="{{ route('admin.posts.index') }}" class="btn btn-outline-primary {{ !request()->main ? 'active' : '' }}">
                     <i class="fas fa-list me-1"></i>All Posts
                 </a>
-                <a href="{{ route('admin.index', ['main' => '1']) }}" class="btn btn-outline-primary {{ request()->main == '1' ? 'active' : '' }}">
+                <a href="{{ route('admin.posts.index', ['main' => '1']) }}" class="btn btn-outline-primary {{ request()->main == '1' ? 'active' : '' }}">
                     <i class="fas fa-graduation-cap me-1"></i>Course Overview
                 </a>
-                <a href="{{ route('admin.index', ['main' => '2']) }}" class="btn btn-outline-primary {{ request()->main == '2' ? 'active' : '' }}">
+                <a href="{{ route('admin.posts.index', ['main' => '2']) }}" class="btn btn-outline-primary {{ request()->main == '2' ? 'active' : '' }}">
                     <i class="fas fa-star me-1"></i>Activities
                 </a>
-                <a href="{{ route('admin.index', ['main' => '3']) }}" class="btn btn-outline-primary {{ request()->main == '3' ? 'active' : '' }}">
+                <a href="{{ route('admin.posts.index', ['main' => '3']) }}" class="btn btn-outline-primary {{ request()->main == '3' ? 'active' : '' }}">
                     <i class="fas fa-chalkboard-teacher me-1"></i>Instructors
                 </a>
-                <a href="{{ route('admin.index', ['main' => '4']) }}" class="btn btn-outline-primary {{ request()->main == '4' ? 'active' : '' }}">
+                <a href="{{ route('admin.posts.index', ['main' => '4']) }}" class="btn btn-outline-primary {{ request()->main == '4' ? 'active' : '' }}">
                     <i class="fas fa-trophy me-1"></i>Student Work
                 </a>
-                <a href="{{ route('admin.index', ['main' => '5']) }}" class="btn btn-outline-primary {{ request()->main == '5' ? 'active' : '' }}">
+                <a href="{{ route('admin.posts.index', ['main' => '5']) }}" class="btn btn-outline-primary {{ request()->main == '5' ? 'active' : '' }}">
                     <i class="fas fa-users me-1"></i>Alumni
                 </a>
             </div>
@@ -102,13 +102,13 @@
                     <p class="card-text flex-grow-1">{{ Str::limit($post->content, 100) }}</p>
 
                     <div class="mt-auto d-flex gap-2">
-                        <a href="{{ route('admin.show', $post) }}" class="btn btn-info btn-sm" title="View">
+                        <a href="{{ route('admin.posts.show', $post) }}" class="btn btn-info btn-sm" title="View">
                             <i class="fas fa-eye"></i>
                         </a>
-                        <a href="{{ route('admin.edit', $post) }}" class="btn btn-warning btn-sm" title="Edit">
+                        <a href="{{ route('admin.posts.edit', $post) }}" class="btn btn-warning btn-sm" title="Edit">
                             <i class="fas fa-edit"></i>
                         </a>
-                        <form action="{{ route('admin.destroy', $post) }}" method="POST" class="d-inline">
+                        <form action="{{ route('admin.posts.destroy', $post) }}" method="POST" class="d-inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" title="Delete" onclick="return confirm('Are you sure you want to delete this post?\nThis action cannot be undone.')">
@@ -134,7 +134,7 @@
         <i class="fas fa-newspaper fa-3x text-muted mb-3"></i>
         <h4 class="text-muted">No posts in system</h4>
         <p class="text-muted">Create your first post by clicking the "Create New Post" button above.</p>
-        <a href="{{ route('admin.create') }}" class="btn btn-primary btn-lg mt-3">
+        <a href="{{ route('admin.posts.create') }}" class="btn btn-primary btn-lg mt-3">
             <i class="fas fa-plus-circle me-2"></i>Create New Post
         </a>
     </div>

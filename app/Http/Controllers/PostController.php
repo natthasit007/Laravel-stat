@@ -54,7 +54,7 @@ class PostController extends Controller
 
         Post::create($data);
 
-        return redirect()->route('admin.index')->with('success', 'Post created successfully!');
+        return redirect()->route('admin.posts.index')->with('success', 'Post created successfully!');
     }
 
     /**
@@ -107,7 +107,7 @@ class PostController extends Controller
 
         $post->update($data);
 
-        return redirect()->route('admin.index')->with('success', 'Post updated successfully!');
+        return redirect()->route('admin.posts.index')->with('success', 'Post updated successfully!');
     }
 
     /**
@@ -121,6 +121,6 @@ class PostController extends Controller
         }
 
         $post->delete();
-        return redirect()->route('admin.index')->with('success', 'Post deleted successfully!');
+        return redirect()->route('admin.posts.index')->with('success', 'Post deleted successfully!');
     }
 }
